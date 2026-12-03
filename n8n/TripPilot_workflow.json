@@ -1,0 +1,120 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "trippilot",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "26077d18-5aa6-40d2-9ed0-c63b166385ca",
+      "name": "Webhook",
+      "webhookId": "3eec30c8-4209-4e11-b033-4f12354c1906"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/plan-trip",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "origin",
+              "value": "={{ $json.body.origin }}"
+            },
+            {
+              "name": "destination",
+              "value": "={{ $json.body.destination }}"
+            },
+            {
+              "name": "start_date",
+              "value": "={{ $json.body.start_date }}"
+            },
+            {
+              "name": "end_date",
+              "value": "={{ $json.body.end_date }}"
+            },
+            {
+              "name": "travellers",
+              "value": "={{ $json.body.travellers }}"
+            },
+            {
+              "name": "preferences",
+              "value": "={{ $json.body.preferences }}"
+            },
+            {
+              "name": "budget",
+              "value": "={{ $json.body.budget }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "704d301f-5f8a-4c61-b312-8a5c7be33ac3",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "9e2bd40c-b9d9-4ea9-81e9-351961e6fcfd",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7aa8d7ed-cf66-4ab2-b8b1-d3f65a4ff853",
+  "meta": {
+    "instanceId": "43c3f66d3fe9c6d7e864e614e78da51b5ecb527e4d743f64f574f0d8c63d9315"
+  },
+  "nodeGroups": [],
+  "id": "4nb6G2uhe3ESf4jB",
+  "tags": []
+}
